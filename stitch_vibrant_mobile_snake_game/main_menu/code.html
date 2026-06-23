@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEON SNAKE - Main Menu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&amp;family=Hanken+Grotesk:wght@400&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Scanline Effect */
+        .scanlines {
+            position: relative;
+            overflow: hidden;
+        }
+        .scanlines::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.1) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Neon Glows */
+        .neon-text-glow {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.4), 0 0 20px rgba(57, 255, 20, 0.2);
+        }
+        
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(75, 0, 130, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(75, 0, 130, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.8; box-shadow: 0 0 15px rgba(57, 255, 20, 0.4); }
+            50% { opacity: 1; box-shadow: 0 0 30px rgba(57, 255, 20, 0.7); }
+        }
+        .neon-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#1c0d24",
+                    "on-primary": "#053900",
+                    "outline-variant": "#3c4b35",
+                    "on-error": "#690005",
+                    "surface-dim": "#1c0d24",
+                    "secondary": "#d6baff",
+                    "surface-bright": "#43334c",
+                    "tertiary-fixed": "#81ff1e",
+                    "on-primary-fixed": "#022100",
+                    "on-surface": "#f3dafb",
+                    "on-secondary-fixed-variant": "#543782",
+                    "secondary-fixed-dim": "#d6baff",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-container": "#326f00",
+                    "secondary-container": "#593c87",
+                    "on-tertiary-fixed-variant": "#235100",
+                    "on-tertiary": "#163800",
+                    "surface-container-lowest": "#16081f",
+                    "on-background": "#f3dafb",
+                    "on-primary-fixed-variant": "#095300",
+                    "on-primary-container": "#107100",
+                    "on-tertiary-fixed": "#0a2100",
+                    "tertiary-fixed-dim": "#6ce000",
+                    "error-container": "#93000a",
+                    "outline": "#85967c",
+                    "on-surface-variant": "#baccb0",
+                    "tertiary": "#f0ffdf",
+                    "primary-fixed-dim": "#2ae500",
+                    "on-secondary": "#3d1f6a",
+                    "surface-variant": "#3f2f48",
+                    "inverse-primary": "#106e00",
+                    "primary-container": "#39ff14",
+                    "on-secondary-fixed": "#270254",
+                    "surface-tint": "#2ae500",
+                    "surface-container-high": "#33243c",
+                    "surface-container": "#291a31",
+                    "tertiary-container": "#79fa00",
+                    "on-secondary-container": "#cdadff",
+                    "error": "#ffb4ab",
+                    "inverse-on-surface": "#3a2a43",
+                    "secondary-fixed": "#ecdcff",
+                    "surface-container-low": "#24162d",
+                    "background": "#1c0d24",
+                    "inverse-surface": "#f3dafb",
+                    "surface-container-highest": "#3f2f48",
+                    "primary": "#efffe3",
+                    "primary-fixed": "#79ff5b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "element-gap": "12px",
+                    "container-padding": "20px",
+                    "unit": "4px",
+                    "grid-gutter": "8px"
+            },
+            "fontFamily": {
+                    "score-display": ["Anybody"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-md": ["Anybody"],
+                    "display-lg": ["Anybody"],
+                    "body-md": ["Hanken Grotesk"],
+                    "display-mobile": ["Anybody"]
+            },
+            "fontSize": {
+                    "score-display": ["32px", {"lineHeight": "32px", "fontWeight": "900"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-between scanlines">
+<!-- Top AppBar - Following JSON Structure -->
+<header class="fixed top-0 w-full flex justify-between items-center px-container-padding h-16 border-b border-outline-variant/30 bg-surface z-50">
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-mobile text-display-mobile text-primary-container drop-shadow-[0_0_10px_rgba(57,255,20,0.4)]">
+            NEON SNAKE
+        </h1>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Canvas Content -->
+<main class="flex-1 flex flex-col items-center justify-center w-full max-w-md px-container-padding relative pt-24 pb-32">
+<!-- Decorative Background Elements -->
+<div class="absolute inset-0 grid-bg opacity-20 pointer-events-none"></div>
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-72 h-72 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- Featured Character/Game Graphic Area (Asymmetric Layout) -->
+<div class="relative w-full mb-12 animate-float">
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-4 rotate-2 shadow-2xl relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="aspect-video bg-surface-container-highest rounded-lg overflow-hidden border border-outline-variant/10">
+<img class="w-full h-full object-cover" data-alt="A hyper-vibrant, retro-futuristic arcade game screenshot of a neon green snake glowing intensely against a deep purple space background. The snake is weaving through a minimalist grid, leaving a trail of electric light. The aesthetic is vaporwave, with sharp digital lines and atmospheric bloom effects, reminiscent of high-end 1980s futuristic vector graphics but with modern high-fidelity textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOI2NVvbbgXDDvDCgED_PgrDsVWbphQC4AOkE8_1Gcjh0B-1aVuVKPcr8kEHHt_q26pr5CMctv-trekHPwqsjaY7ykOz7-8u1iWm38dISmZK62-_xogD4hHXjFyftgcq9D-q_zbDzorpt-8RU4G4fAXerNqys52iMbthpqJrASwK4fcsS1JZUUltX9Qy0cqkyePcjkekCMQQBG8fJ7tw9lOuDQLtHSppTttaW_g7Z23V7T40lOId_amfjTBZSrPKb-L9TTANgADrXH"/>
+</div>
+<!-- HUD Overlay Concept -->
+<div class="absolute top-6 left-6 font-score-display text-score-display text-primary drop-shadow-[0_0_8px_rgba(57,255,20,0.8)]">
+                    99,420
+                </div>
+</div>
+<!-- Smaller secondary card for stats -->
+<div class="absolute -bottom-6 -right-2 bg-secondary-container text-on-secondary-container p-3 rounded-lg -rotate-3 border border-secondary/30 shadow-xl z-10">
+<p class="font-label-caps text-label-caps uppercase">Weekly Rank</p>
+<p class="font-headline-md text-headline-md">#04</p>
+</div>
+</div>
+<!-- Menu Action Hub -->
+<div class="w-full space-y-6 flex flex-col items-center">
+<!-- Primary Action -->
+<button class="group relative w-full py-6 px-12 bg-primary-container text-on-primary-container rounded-xl font-score-display text-score-display flex items-center justify-center gap-4 active:scale-95 transition-all duration-150 neon-pulse">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                PLAY
+                <div class="absolute inset-0 rounded-xl border-4 border-primary-container opacity-20 group-hover:scale-110 transition-transform"></div>
+</button>
+<!-- Secondary Actions (Grid Layout) -->
+<div class="grid grid-cols-2 gap-grid-gutter w-full">
+<button class="flex flex-col items-center justify-center p-6 bg-surface-container border border-outline-variant/40 rounded-xl hover:bg-surface-container-high hover:border-primary/60 transition-all group active:scale-95">
+<span class="material-symbols-outlined text-primary mb-2 text-3xl group-hover:scale-110 transition-transform">emoji_events</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-primary transition-colors">TROPHIES</span>
+</button>
+<button class="flex flex-col items-center justify-center p-6 bg-surface-container border border-outline-variant/40 rounded-xl hover:bg-surface-container-high hover:border-primary/60 transition-all group active:scale-95">
+<span class="material-symbols-outlined text-primary mb-2 text-3xl group-hover:scale-110 transition-transform">leaderboard</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-primary transition-colors">SCORES</span>
+</button>
+</div>
+<!-- Tertiary Links -->
+<div class="flex items-center gap-6 mt-4">
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">storefront</span>
+                    SKINS
+                </button>
+<div class="w-1 h-1 bg-outline-variant rounded-full"></div>
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">group</span>
+                    CLANS
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation - Following JSON Structure -->
+<nav class="fixed bottom-4 left-0 w-full z-50 flex justify-around items-center py-2 px-6 bg-surface-container-low/80 backdrop-blur-xl mx-container-padding w-[calc(100%-40px)] rounded-full border border-outline-variant/20 shadow-[0_0_20px_rgba(42,229,0,0.15)] ml-5 mr-5">
+<!-- Active Item: Home/Play (Mapping based on primary intent) -->
+<button class="flex items-center justify-center bg-primary-container text-on-primary-container rounded-full w-12 h-12 shadow-[0_0_15px_rgba(57,255,20,0.6)] active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">leaderboard</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">emoji_events</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">person</span>
+</button>
+</nav>
+<!-- Floating Atmosphere FX (Canvas-less JS animation) -->
+<script>
+        // Simple micro-interaction for the grid movement
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            document.querySelector('.grid-bg').style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // Click ripples for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                let ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 1000);
+            });
+        });
+    </script>
+<style>
+        /* Interactive Ripple CSS */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-effect 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple-effect {
+            to { transform: scale(4); opacity: 0; }
+        }
+    </style>
+</body></html>

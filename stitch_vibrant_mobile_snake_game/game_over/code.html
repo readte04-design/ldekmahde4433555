@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEON SNAKE - Game Over</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&amp;family=Hanken+Grotesk:wght@400&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes bloom-pulse {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.4)); }
+            50% { filter: drop-shadow(0 0 25px rgba(57, 255, 20, 0.8)); }
+        }
+        .animate-bloom {
+            animation: bloom-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .scanline {
+            background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        .neon-streak {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #39ff14, transparent);
+            filter: blur(1px);
+            opacity: 0.6;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#1c0d24",
+                        "on-primary": "#053900",
+                        "outline-variant": "#3c4b35",
+                        "on-error": "#690005",
+                        "surface-dim": "#1c0d24",
+                        "secondary": "#d6baff",
+                        "surface-bright": "#43334c",
+                        "tertiary-fixed": "#81ff1e",
+                        "on-primary-fixed": "#022100",
+                        "on-surface": "#f3dafb",
+                        "on-secondary-fixed-variant": "#543782",
+                        "secondary-fixed-dim": "#d6baff",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#326f00",
+                        "secondary-container": "#593c87",
+                        "on-tertiary-fixed-variant": "#235100",
+                        "on-tertiary": "#163800",
+                        "surface-container-lowest": "#16081f",
+                        "on-background": "#f3dafb",
+                        "on-primary-fixed-variant": "#095300",
+                        "on-primary-container": "#107100",
+                        "on-tertiary-fixed": "#0a2100",
+                        "tertiary-fixed-dim": "#6ce000",
+                        "error-container": "#93000a",
+                        "outline": "#85967c",
+                        "on-surface-variant": "#baccb0",
+                        "tertiary": "#f0ffdf",
+                        "primary-fixed-dim": "#2ae500",
+                        "on-secondary": "#3d1f6a",
+                        "surface-variant": "#3f2f48",
+                        "inverse-primary": "#106e00",
+                        "primary-container": "#39ff14",
+                        "on-secondary-fixed": "#270254",
+                        "surface-tint": "#2ae500",
+                        "surface-container-high": "#33243c",
+                        "surface-container": "#291a31",
+                        "tertiary-container": "#79fa00",
+                        "on-secondary-container": "#cdadff",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#3a2a43",
+                        "secondary-fixed": "#ecdcff",
+                        "surface-container-low": "#24162d",
+                        "background": "#1c0d24",
+                        "inverse-surface": "#f3dafb",
+                        "surface-container-highest": "#3f2f48",
+                        "primary": "#efffe3",
+                        "primary-fixed": "#79ff5b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "element-gap": "12px",
+                        "container-padding": "20px",
+                        "unit": "4px",
+                        "grid-gutter": "8px"
+                    },
+                    "fontFamily": {
+                        "score-display": ["Anybody"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Anybody"],
+                        "display-lg": ["Anybody"],
+                        "body-md": ["Hanken Grotesk"],
+                        "display-mobile": ["Anybody"]
+                    },
+                    "fontSize": {
+                        "score-display": ["32px", {"lineHeight": "32px", "fontWeight": "900"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden selection:bg-primary-container/30">
+<!-- Global Background Elements -->
+<div class="fixed inset-0 z-0">
+
+<div class="absolute inset-0 scanline opacity-30"></div>
+<div class="absolute inset-0 overflow-hidden pointer-events-none" id="particle-container"></div>
+</div>
+<!-- HUD Overlay (TopAppBar) -->
+<header class="fixed top-0 w-full z-30 border-b border-outline-variant/30 bg-surface/40 backdrop-blur-md flex justify-between items-center px-container-padding h-16">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform" data-icon="menu">menu</button>
+<h1 class="font-display-mobile text-display-mobile text-primary-container drop-shadow-[0_0_10px_rgba(57,255,20,0.4)]">NEON SNAKE</h1>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform" data-icon="settings">settings</button>
+</header>
+<!-- Main Canvas -->
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-container-padding pt-16 pb-32">
+<!-- Game Over Content -->
+<div class="w-full max-w-md flex flex-col items-center gap-8">
+<!-- Hero Title -->
+<div class="relative group">
+<h2 class="font-display-lg text-display-mobile md:text-display-lg text-primary-container text-center italic uppercase animate-bloom">
+                    GAME OVER
+                </h2>
+<!-- Decorative neon bar -->
+<div class="h-1 w-24 bg-primary-container mx-auto mt-2 shadow-[0_0_15px_#39ff14]"></div>
+</div>
+<!-- Score Module -->
+<div class="w-full bg-surface-container-low/60 border border-outline-variant/20 rounded-xl p-6 flex flex-col items-center gap-4 backdrop-blur-xl relative overflow-hidden group">
+<!-- Inner Glow -->
+<div class="absolute inset-0 bg-primary-container/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+<!-- New High Score Badge -->
+<div class="bg-primary-container text-on-primary-container px-4 py-1 rounded-full font-label-caps text-label-caps shadow-[0_0_20px_rgba(57,255,20,0.5)] animate-bounce">
+                    NEW HIGH SCORE!
+                </div>
+<div class="text-center">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase tracking-widest">Final Score</p>
+<p class="font-score-display text-[64px] text-primary-container drop-shadow-[0_0_10px_rgba(57,255,20,0.3)]">
+                        14,850
+                    </p>
+</div>
+<div class="grid grid-cols-2 w-full gap-4 pt-4 border-t border-outline-variant/20">
+<div class="text-center">
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Time Survived</p>
+<p class="font-score-display text-headline-md text-primary">04:22</p>
+</div>
+<div class="text-center">
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Orbs Eaten</p>
+<p class="font-score-display text-headline-md text-primary">128</p>
+</div>
+</div>
+</div>
+<!-- Visual Asset - Stylized Snake Fragment -->
+<div class="relative h-32 w-full max-w-[280px]">
+<div class="absolute inset-0 rounded-2xl overflow-hidden grayscale contrast-150 opacity-40">
+<img class="w-full h-full object-cover" data-alt="A macro digital photography shot of a hyper-detailed neon green fiber optic cable coiled like a snake, glowing intensely against a deep obsidian black background. The lighting is cinematic and high-contrast, emphasizing the electric green luminance and intricate textures. The style is ultra-modern, cyberpunk, and polished." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7fHB06oAjijiNdHIfTe4Mj5H-o1LpdyBbIHBKcxu8rXzyJe9kGcDyUgbzKZZN14cs9BYIEkhK15EBY9ChfeFaHfhEoJAd-fCsayjBhhps-n_A24Jl4OxKK0E3XYV3ne1jWJCqKUgE50bVTlpkX4V3yOymHROJANKVs1N8jGC4ouhwRQrqT6YGJQY30FbXmDQy9tw34izTF3ci3SA8sUpYMBWGmbU3ylKRU39n96YdZTW5hyAjL1wngS_j5n2h4R3Cpr4eydQLoVfn"/>
+</div>
+<!-- Glass Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+<!-- Action Cluster -->
+<div class="w-full flex flex-col gap-4">
+<button class="w-full h-14 bg-primary-container text-on-primary font-score-display text-label-caps rounded-lg shadow-[0_0_20px_rgba(57,255,20,0.6)] active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-[20px]" data-icon="replay">replay</span>
+                    RESTART MISSION
+                </button>
+<button class="w-full h-14 border border-outline-variant text-primary font-label-caps text-label-caps rounded-lg hover:bg-primary-container/10 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+                    MAIN MENU
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-4 left-0 w-full z-50 flex justify-around items-center py-2 px-6 bg-surface-container-low/80 backdrop-blur-xl border border-outline-variant/20 rounded-full mx-container-padding w-[calc(100%-40px)] shadow-[0_0_20px_rgba(42,229,0,0.15)]">
+<a class="flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="emoji_events">emoji_events</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant w-12 h-12 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+</a>
+</nav>
+<script>
+        // Particle and streak generation for arcade atmosphere
+        const container = document.getElementById('particle-container');
+
+        function createStreak() {
+            const streak = document.createElement('div');
+            streak.className = 'neon-streak';
+            const width = Math.random() * 200 + 100;
+            const top = Math.random() * 100;
+            const left = -200;
+            const duration = Math.random() * 3 + 2;
+
+            streak.style.width = width + 'px';
+            streak.style.top = top + '%';
+            streak.style.left = left + 'px';
+            
+            container.appendChild(streak);
+
+            const animation = streak.animate([
+                { transform: 'translateX(0)', opacity: 0 },
+                { transform: `translateX(${window.innerWidth + 400}px)`, opacity: 0.6, offset: 0.5 },
+                { transform: `translateX(${window.innerWidth + 800}px)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'linear'
+            });
+
+            animation.onfinish = () => streak.remove();
+        }
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.className = 'absolute bg-primary-container rounded-full';
+            const size = Math.random() * 3 + 1;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.opacity = Math.random() * 0.5;
+            p.style.filter = 'blur(1px)';
+            
+            container.appendChild(p);
+
+            p.animate([
+                { transform: 'translateY(0)', opacity: p.style.opacity },
+                { transform: 'translateY(-100px)', opacity: 0 }
+            ], {
+                duration: Math.random() * 4000 + 2000,
+                iterations: Infinity
+            });
+        }
+
+        // Initialize effects
+        for(let i=0; i<20; i++) createParticle();
+        setInterval(createStreak, 1500);
+
+        // Simple button interaction feedback
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const ripple = document.createElement('div');
+                ripple.className = 'absolute inset-0 bg-white/10 pointer-events-none transition-opacity duration-300';
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 300);
+            });
+        });
+    </script>
+</body></html>
